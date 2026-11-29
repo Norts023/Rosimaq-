@@ -13,11 +13,17 @@ const { title, description, path = '/' } = Astro.props;
 // Base vem de astro.config (site). Nunca escrever o domínio fixo aqui.
 const canonical = absoluteUrl(path, Astro.site);
 const image = absoluteUrl('/og-image.jpg', Astro.site);
+// Código de verificação do Google Search Console, opcional. Vem de PUBLIC_GOOGLE_SITE_VERIFICATION.
+const verification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
 ---
 
 <title>{title}</title>
 <meta name="description" content={description} />
+<meta name="robots" content="index, follow, max-image-preview:large" />
 <link rel="canonical" href={canonical} />
+{
+  verification && <meta name="google-site-verification" content={verification} />
+}
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="pt_BR" />
 <meta property="og:site_name" content={company.name} />

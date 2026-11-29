@@ -46,6 +46,7 @@ Para rodar os testes e2e localmente pela primeira vez, instale o navegador do Pl
 | Variável          | Padrão                    | Uso                                                                                                                                                |
 | ----------------- | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `PUBLIC_SITE_URL` | `https://www.rosimaq.com` | URL pública do site. A origem vai para `site` e o caminho (se houver) para `base`. Usada em canonical, Open Graph, sitemap, `robots.txt` e JSON-LD |
+| `PUBLIC_GOOGLE_SITE_VERIFICATION` | (vazio) | Código da verificação de propriedade do Google Search Console. Gera a meta `google-site-verification`. Opcional |
 
 Os componentes nunca escrevem o domínio nem o caminho fixo: rotas internas passam por `withBase`
 (`src/lib/url.ts`) e URLs absolutas por `absoluteUrl`. Para mudar de domínio, defina `PUBLIC_SITE_URL` no build
