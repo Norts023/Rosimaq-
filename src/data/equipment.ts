@@ -148,6 +148,16 @@ export const equipment: readonly Equipment[] = [
     featured: false,
     photoFile: '13_Maquina_de_Pintura_Menegotti.jpg',
   },
+  {
+    id: 'gerador-gasolina-9kva',
+    name: 'Gerador a gasolina 9 kVA',
+    category: 'eletrica',
+    description:
+      'Gerador a gasolina para fornecer energia na obra onde não há rede elétrica disponível.',
+    specs: ['Combustível: gasolina', 'Potência: 9 kVA'],
+    featured: false,
+    photoFile: '14_Gerador_Gasolina_9kVA.jpg',
+  },
 ] as const;
 
 export const featuredEquipment = equipment.filter((item) => item.featured);

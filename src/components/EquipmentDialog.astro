@@ -1,4 +1,5 @@
 ---
+import ProductPlaceholder from './ProductPlaceholder.astro';
 import { Picture } from 'astro:assets';
 import { getCategoryLabel, type Equipment } from '../data/equipment';
 import { findPhoto } from '../lib/photos';
@@ -33,7 +34,7 @@ const titleId = `${item.id}-titulo`;
           class="h-full w-full object-contain"
         />
       ) : (
-        <span class="text-sm font-semibold text-ink-500">Foto em breve</span>
+        <ProductPlaceholder />
       )}
     </div>
     <div class="flex flex-col gap-5">

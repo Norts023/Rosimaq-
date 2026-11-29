@@ -1,4 +1,5 @@
 ---
+import ProductPlaceholder from './ProductPlaceholder.astro';
 import { withBase } from '../lib/url';
 import { Picture } from 'astro:assets';
 import { getCategoryLabel, type Equipment } from '../data/equipment';
@@ -43,9 +44,7 @@ const searchText = normalize([item.name, item.description, ...item.specs].join('
         class="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
       />
     ) : (
-      <div class="flex h-full w-full items-center justify-center rounded-[12px] bg-ink-100 text-sm font-semibold text-ink-500">
-        Foto em breve
-      </div>
+      <ProductPlaceholder />
     )}
   </div>
   <div class="flex flex-1 flex-col gap-3 p-5">
