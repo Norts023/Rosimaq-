@@ -1,0 +1,26 @@
+---
+import { company } from '../../data/company';
+import { withBase } from '../../lib/url';
+---
+
+<section class="glass bento-card p-6 md:p-8 flex flex-col gap-5" aria-labelledby="cidades-title">
+  <div>
+    <h2 id="cidades-title" class="condensed text-[clamp(1.5rem,2.6vw,2rem)] font-extrabold">
+      Atendemos sua obra em
+    </h2>
+    <p class="mt-2 text-sm text-ink-500">Em outra cidade? Consulte pelo WhatsApp.</p>
+  </div>
+  <ul class="flex flex-wrap gap-2" aria-label="Municípios atendidos">
+    {company.serviceArea.map((city) => (
+      <li class="rounded-[999px] border border-ink-900/10 bg-white/80 px-4 py-2 text-sm font-bold text-ink-900 transition duration-300 hover:-translate-y-0.5 hover:bg-brand-500">
+        {city}
+      </li>
+    ))}
+  </ul>
+  <a
+    href={withBase('/contato')}
+    class="mt-auto text-sm font-semibold text-ink-900 underline decoration-brand-500 decoration-2 underline-offset-4"
+  >
+    Ver contato e endereço
+  </a>
+</section>

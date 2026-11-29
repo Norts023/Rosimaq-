@@ -318,3 +318,44 @@ body::before {
     radial-gradient(circle at 8% 46%, var(--glow-2) 0%, transparent 34%),
     radial-gradient(circle at 88% 96%, var(--glow-3) 0%, transparent 36%);
 }
+
+/* ---- Bento da home: grade de 6 colunas no celular e 12 no desktop ---- */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+}
+.bento__item {
+  min-width: 0;
+  display: flex;
+}
+.bento__item > * {
+  flex: 1;
+  min-width: 0;
+}
+.bento-card {
+  height: 100%;
+}
+.bento__item {
+  grid-column: span 6;
+}
+@media (min-width: 768px) {
+  .bento {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .bento__greeting {
+    grid-column: span 8;
+  }
+  .bento__stack {
+    grid-column: span 4;
+  }
+  .bento__status,
+  .bento__shortcuts,
+  .bento__rosi {
+    grid-column: span 4;
+  }
+  .bento__cities,
+  .bento__steps {
+    grid-column: span 6;
+  }
+}

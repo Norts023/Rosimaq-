@@ -2,10 +2,9 @@
 import { withBase } from '../lib/url';
 import { buildWhatsAppLink, GENERAL_MESSAGE } from '../lib/whatsapp';
 import Button from './Button.astro';
-import ProductStack from './ProductStack.astro';
 
 const whatsapp = buildWhatsAppLink(GENERAL_MESSAGE);
-// Títulos aprovados para o topo. Cada um tem a parte branca e a parte amarela.
+// Títulos aprovados para o topo. Cada um tem a parte escura e a parte com destaque amarelo.
 const titles = [
   { lead: 'Equipamento certo.', accent: 'Obra andando.' },
   { lead: 'Sua obra', accent: 'não para.' },
@@ -13,94 +12,70 @@ const titles = [
 ];
 ---
 
-<!-- APROVAR TEXTO: alternativas para o título, escolha uma e apague as outras.
-  - "SUA OBRA NÃO PARA."
-  - "LOCAÇÃO QUE CHEGA NA HORA." -->
 <section
-  class="relative isolate overflow-hidden text-ink-900"
+  class="glass bento-card p-6 md:p-10 flex flex-col justify-center gap-6"
   data-hero
   aria-labelledby="hero-title"
 >
-  <div
-    class="pointer-events-none absolute inset-0 -z-10"
-    style="background: var(--gradient-spotlight-light);"
-    aria-hidden="true"
-  ></div>
-  <div class="mx-auto grid max-w-[1200px] items-center gap-12 px-4 pb-20 pt-16 md:grid-cols-[1.25fr_0.75fr] md:px-6 md:pb-28 md:pt-24">
-    <div class="flex flex-col gap-7">
-      <p class="text-[0.8125rem] font-semibold uppercase tracking-[.08em] text-ink-500">
-        Santana de Parnaíba e região
-      </p>
-      <h1
-        id="hero-title"
-        class="hero-title condensed text-[clamp(2.75rem,8vw,7rem)] font-black leading-[.92] tracking-[-0.01em]"
-      >
-        {titles.map((t, i) => (
-          <span class:list={['hero-phrase', i === 0 && 'is-active']} data-phrase={i}>
-            {t.lead} <span class="hero-accent">{t.accent}</span>
-          </span>
-        ))}
-      </h1>
-      <div class="hero-controls flex items-center gap-4" hidden>
-        <div class="flex gap-2" role="group" aria-label="Escolher o título do topo">
-          {titles.map((t, i) => (
-            <button
-              type="button"
-              class="hero-dot size-11 inline-flex items-center justify-center rounded-full"
-              data-dot={i}
-              aria-pressed={i === 0 ? 'true' : 'false'}
-              aria-label={`Mostrar título ${i + 1}: ${t.lead} ${t.accent}`}
-            >
-              <span class="hero-dot__mark" aria-hidden="true"></span>
-            </button>
-          ))}
-        </div>
-      </div>
-      <p class="max-w-[65ch] text-lg text-ink-500">
-        Locação de betoneira, martelete, andaime e mais equipamentos para a sua obra. Peça o
-        orçamento em minutos pelo WhatsApp.
-      </p>
-      <div class="flex flex-col gap-3 sm:flex-row">
-        <Button href={whatsapp} icon="whatsapp" external>
-          Pedir orçamento no WhatsApp
-        </Button>
-        <Button href={withBase('/equipamentos')} variant="outline" icon="arrow">
-          Ver equipamentos
-        </Button>
-      </div>
+  <p class="text-[0.8125rem] font-semibold uppercase tracking-[.08em] text-ink-500 min-h-[1.25rem]">
+    <span data-greeting>Olá!</span> · Santana de Parnaíba e região
+  </p>
+  <h1
+    id="hero-title"
+    class="hero-title condensed text-[clamp(2.5rem,6vw,5rem)] font-black leading-[.94] tracking-[-0.01em]"
+  >
+    {titles.map((t, i) => (
+      <span class:list={['hero-phrase', i === 0 && 'is-active']} data-phrase={i}>
+        {t.lead} <span class="hero-accent">{t.accent}</span>
+      </span>
+    ))}
+  </h1>
+  <div class="hero-controls flex items-center gap-2" hidden>
+    <div class="flex gap-2" role="group" aria-label="Escolher o título do topo">
+      {titles.map((t, i) => (
+        <button
+          type="button"
+          class="hero-dot size-11 inline-flex items-center justify-center rounded-full"
+          data-dot={i}
+          aria-pressed={i === 0 ? 'true' : 'false'}
+          aria-label={`Mostrar título ${i + 1}: ${t.lead} ${t.accent}`}
+        >
+          <span class="hero-dot__mark" aria-hidden="true"></span>
+        </button>
+      ))}
     </div>
-
-    <ProductStack />
+  </div>
+  <p class="max-w-[60ch] text-lg text-ink-500">
+    Locação de betoneira, martelete, andaime e mais equipamentos para a sua obra. Peça o orçamento
+    em minutos pelo WhatsApp.
+  </p>
+  <div class="flex flex-col gap-3 sm:flex-row">
+    <Button href={whatsapp} icon="whatsapp" external>
+      Pedir orçamento no WhatsApp
+    </Button>
+    <Button href={withBase('/equipamentos')} variant="outline" icon="arrow">
+      Ver equipamentos
+    </Button>
   </div>
 </section>
 
 <style>
-  /* Cards do hero: deslocamento lateral menor no celular para não sair da tela. */
-  .hero-card {
-    width: 46%;
-    transform: translate(calc(-50% + var(--dx) * 16%), calc(-50% + var(--dy) * 1%))
-      rotate(var(--rot));
-  }
-  @media (min-width: 768px) {
-    .hero-card {
-      width: 52%;
-      transform: translate(calc(-50% + var(--dx) * 24%), calc(-50% + var(--dy) * 1%))
-        rotate(var(--rot));
-    }
-  }
-  /* Frases empilhadas na mesma célula: o banner tem sempre a altura da frase mais alta. */
   .hero-title {
-    display: grid;
+    text-wrap: balance;
   }
-  .hero-phrase {
-    grid-area: 1 / 1;
-    visibility: hidden;
-    opacity: 0;
+  .hero-phrase:not(.is-active) {
+    display: none;
   }
   .hero-phrase.is-active {
-    visibility: visible;
-    opacity: 1;
+    display: inline;
     animation: phrase-in 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .hero-accent {
+    background: var(--color-brand-500);
+    color: var(--color-ink-900);
+    padding: 0 0.12em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
   }
   .hero-dot__mark {
     width: 12px;
@@ -125,12 +100,6 @@ const titles = [
       transform: none;
     }
   }
-  @keyframes word-in {
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
   @media (prefers-reduced-motion: reduce) {
     .hero-phrase.is-active {
       animation: none;
@@ -139,8 +108,17 @@ const titles = [
 </style>
 
 <script>
-  import { initSpotlight } from '../lib/spotlight';
+  import { greetingForHour, saoPauloHour } from '../lib/greeting';
 
+  // Saudação pela hora de São Paulo (sem JavaScript, fica "Olá!").
+  const updateGreeting = () => {
+    const text = greetingForHour(saoPauloHour(new Date()));
+    document
+      .querySelectorAll<HTMLElement>('[data-greeting]')
+      .forEach((el) => (el.textContent = text));
+  };
+
+  // Troca dos títulos a cada 5 segundos. Sem botão de pausa: pausa com o mouse, e movimento reduzido só manual.
   const INTERVAL_MS = 5000;
   let timer: number | undefined;
 
@@ -152,6 +130,7 @@ const titles = [
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let index = 0;
+    let hovering = false;
 
     const show = (next: number) => {
       index = next;
@@ -159,29 +138,24 @@ const titles = [
       dots.forEach((dot, i) => dot.setAttribute('aria-pressed', String(i === index)));
     };
 
-    // Sem JavaScript os controles ficam ocultos; com JavaScript aparecem.
     controls.hidden = false;
+    dots.forEach((dot) => dot.addEventListener('click', () => show(Number(dot.dataset.dot))));
+    section.addEventListener('pointerenter', () => (hovering = true));
+    section.addEventListener('pointerleave', () => (hovering = false));
 
-    dots.forEach((dot) => {
-      dot.addEventListener('click', () => show(Number(dot.dataset.dot)));
-    });
-
-    // Pausa pelo botão (WCAG 2.2.2). Com movimento reduzido a troca começa parada.
-
-    // Um único temporizador por vez: a navegação recria o hero.
     if (timer !== undefined) window.clearInterval(timer);
+    if (reduce) return;
     timer = window.setInterval(() => {
-      if (reduce) return;
+      if (hovering) return;
       show((index + 1) % phrases.length);
     }, INTERVAL_MS);
   }
 
-  // Reinicia a cada página (View Transitions), sem duplicar listeners.
   function initHero(): void {
+    updateGreeting();
     document.querySelectorAll<HTMLElement>('[data-hero]').forEach((section) => {
       if (section.dataset.ready === 'on') return;
       section.dataset.ready = 'on';
-      initSpotlight(section);
       initRotator(section);
     });
   }
