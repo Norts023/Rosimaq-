@@ -1,44 +1,32 @@
 import { expect, test } from '@playwright/test';
 
+// Item da frente: o <article> com data-slot="front" tem aria-label "{n} de {total}: {nome}".
 const stackFront = (page: import('@playwright/test').Page) =>
-  page.evaluate(() =>
-    document
-      .querySelector('[data-stack-card][data-slot="front"] .product-stack__caption')
-      ?.textContent?.trim()
-      .replace(/\s+/g, ' '),
+  page.evaluate(
+    () =>
+      document
+        .querySelector('[data-stack-card][data-slot="front"] a')
+        ?.getAttribute('aria-label') ?? '',
   );
 
-test.describe('giro dos produtos', () => {
-  test('avança sozinho e pausa pelo botão', async ({ page }) => {
+test.describe('pilha de produtos', () => {
+  test('troca a imagem da frente a cada 2 segundos, sem botões', async ({ page }) => {
     test.skip(test.info().project.name !== 'desktop', 'Um projeto basta para o giro.');
     await page.goto('/');
     await page.mouse.move(2, 780);
     const first = await stackFront(page);
-    await page.waitForTimeout(3900);
+    await page.waitForTimeout(2300);
     expect(await stackFront(page)).not.toBe(first);
-
-    await page.locator('[data-stack-pause]').click();
-    await expect(page.locator('[data-stack-pause]')).toHaveAttribute('aria-pressed', 'true');
-    const paused = await stackFront(page);
-    await page.waitForTimeout(4000);
-    expect(await stackFront(page)).toBe(paused);
+    await expect(
+      page.locator('[data-stack-pause], [data-stack-next], [data-stack-prev]'),
+    ).toHaveCount(0);
   });
 
-  test('anterior e próximo mudam o item da frente', async ({ page }) => {
-    await page.goto('/');
-    const start = await stackFront(page);
-    await page.locator('[data-stack-next]').click();
-    const next = await stackFront(page);
-    expect(next).not.toBe(start);
-    await page.locator('[data-stack-prev]').click();
-    expect(await stackFront(page)).toBe(start);
-  });
-
-  test('com movimento reduzido não gira sozinho', async ({ page }) => {
+  test('com movimento reduzido não gira sozinha', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
     const first = await stackFront(page);
-    await page.waitForTimeout(4000);
+    await page.waitForTimeout(2600);
     expect(await stackFront(page)).toBe(first);
   });
 });
