@@ -343,9 +343,8 @@ body::before {
   .bento {
     grid-template-columns: repeat(12, minmax(0, 1fr));
   }
-  .bento__stack,
   .bento__rosi {
-    grid-column: span 6;
+    grid-column: span 12;
   }
   .bento__cities,
   .bento__steps {
