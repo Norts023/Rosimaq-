@@ -1,15 +1,25 @@
+import { readdirSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { equipment, getEquipmentById } from '../../src/data/equipment';
 
 describe('catálogo', () => {
-  it('tem 14 itens com ids únicos', () => {
-    expect(equipment).toHaveLength(14);
-    expect(new Set(equipment.map((item) => item.id)).size).toBe(14);
+  it('tem 16 itens com ids únicos', () => {
+    expect(equipment).toHaveLength(16);
+    expect(new Set(equipment.map((item) => item.id)).size).toBe(16);
   });
 
-  it('o andaime 1,00 x 1,50 usa a foto do 1,00 x 1,00', () => {
+  it('todo item tem a foto cadastrada em src/assets/equipment', () => {
+    const dir = join(process.cwd(), 'src/assets/equipment');
+    const files = readdirSync(dir);
+    for (const item of equipment) {
+      expect(files, item.id).toContain(item.photoFile);
+    }
+  });
+
+  it('o andaime 1,00 x 1,50 tem a própria foto', () => {
     expect(getEquipmentById('andaime-1x1-5')?.photoFile).toBe(
-      '06_Andaime_Profissional_Aco_1,00x1,00_NR18.jpg',
+      '07_Andaime_Profissional_Aco_1,00x1,50_NR18.jpg',
     );
   });
 

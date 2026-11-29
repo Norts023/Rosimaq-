@@ -91,7 +91,7 @@ export const equipment: readonly Equipment[] = [
     description: 'Módulo de andaime de aço para trabalhos em altura.',
     specs: ['1,00 x 1,50 m', 'aço', 'NR18'],
     featured: false,
-    photoFile: '06_Andaime_Profissional_Aco_1,00x1,00_NR18.jpg',
+    photoFile: '07_Andaime_Profissional_Aco_1,00x1,50_NR18.jpg',
   },
   {
     id: 'extensao-50m',
@@ -157,6 +157,25 @@ export const equipment: readonly Equipment[] = [
     specs: ['Combustível: gasolina', 'Potência: 9 kVA'],
     featured: false,
     photoFile: '14_Gerador_Gasolina_9kVA.jpg',
+  },
+  {
+    id: 'compactador-solo-sapo',
+    name: 'Compactador tipo sapo',
+    category: 'concreto',
+    description: 'Compactador tipo sapo para compactar o solo e a base antes da obra.',
+    specs: ['Marca: Polti'],
+    featured: false,
+    photoFile: '15_Compactador_Tipo_Sapo_Polti.jpg',
+  },
+  {
+    id: 'martelete-demolidor-hanabi',
+    name: 'Martelete demolidor com kit de brocas e talhadeiras',
+    category: 'demolicao-perfuracao',
+    description:
+      'Martelete demolidor que acompanha talhadeiras e brocas SDS, para demolir e furar concreto.',
+    specs: ['Marca: Hanabi', 'Acompanha talhadeiras e brocas SDS'],
+    featured: false,
+    photoFile: '16_Martelete_Demolidor_Hanabi.jpg',
   },
 ] as const;
 
