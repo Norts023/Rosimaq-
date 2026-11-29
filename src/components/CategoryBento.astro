@@ -33,7 +33,7 @@ const hero: Record<string, string> = {
       >
         <a
           href={withBase(`/equipamentos?categoria=${category.slug}`)}
-          class="sheen relative flex h-full flex-col justify-between overflow-hidden rounded-[12px] border border-ink-200 bg-gradient-to-br from-white via-white to-brand-50 p-6 transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-20px_rgba(0,0,0,.35)] focus-visible:outline-brand-500"
+          class="sheen relative flex h-full flex-col justify-between overflow-hidden rounded-[12px] border border-ink-200 glass-strong p-6 transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-20px_rgba(0,0,0,.35)] focus-visible:outline-brand-500"
         >
           <Picture
             src={photoFor(hero[category.slug] ?? '')}

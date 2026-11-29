@@ -19,10 +19,12 @@ const whatsapp = buildWhatsAppLink(GENERAL_MESSAGE);
 
 <header
   transition:name="site-header"
-  class="sticky top-0 z-40 bg-gradient-to-b from-ink-900 to-ink-900/95 shadow-[0_18px_40px_-28px_rgba(0,0,0,.9)] backdrop-blur-md"
+  class="glass-strong sticky top-0 z-40 rounded-none border-x-0 border-t-0 shadow-[0_14px_30px_-22px_rgba(17,17,17,.35)] backdrop-blur-[16px]"
 >
   <div class="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-4 px-4 md:px-6">
-    <Logo />
+    <span class="inline-flex rounded-[12px] bg-ink-900 px-2 py-1">
+      <Logo />
+    </span>
     <nav aria-label="Principal" class="hidden md:block">
       <ul class="flex items-center gap-6">
         {links.map((link) => (
@@ -30,7 +32,7 @@ const whatsapp = buildWhatsAppLink(GENERAL_MESSAGE);
             <a
               href={link.href}
               aria-current={currentPath === trimSlash(link.href) ? 'page' : undefined}
-              class="text-sm font-semibold text-ink-300 transition-colors hover:text-brand-300 aria-[current=page]:text-brand-300"
+              class="text-sm font-semibold text-ink-500 transition-colors hover:text-ink-900 aria-[current=page]:text-ink-900 aria-[current=page]:underline aria-[current=page]:decoration-brand-500 aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-4"
             >
               {link.label}
             </a>
@@ -40,7 +42,7 @@ const whatsapp = buildWhatsAppLink(GENERAL_MESSAGE);
     </nav>
     <div class="flex items-center gap-3">
       <div class="hidden lg:block">
-        <OpenStatus />
+        <OpenStatus tone="light" />
       </div>
       <div class="hidden md:block">
         <Button href={whatsapp} icon="whatsapp" external class="min-h-11 px-4 py-2 text-sm">
@@ -49,7 +51,7 @@ const whatsapp = buildWhatsAppLink(GENERAL_MESSAGE);
       </div>
       <button
         type="button"
-        class="inline-flex size-12 items-center justify-center rounded-[12px] text-white md:hidden"
+        class="inline-flex size-12 items-center justify-center rounded-[12px] text-ink-900 md:hidden"
         aria-label="Abrir menu"
         aria-haspopup="dialog"
         data-menu-open
