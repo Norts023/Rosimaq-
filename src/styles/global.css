@@ -256,3 +256,106 @@ body::before {
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
+
+/* ---- Painel da obra (modo claro): tokens de vidro e brilhos de fundo ---- */
+:root {
+  --bg: #fafaf8;
+  --glow-1: rgba(245, 184, 0, 0.3);
+  --glow-2: rgba(255, 216, 77, 0.28);
+  --glow-3: rgba(255, 196, 140, 0.22);
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-bg-strong: rgba(255, 255, 255, 0.88);
+  --glass-border: rgba(255, 255, 255, 0.85);
+  --glass-ring: rgba(17, 17, 17, 0.06);
+  --glass-blur: 8px;
+  --glass-shadow: 0 1px 2px rgba(17, 17, 17, 0.04), 0 16px 40px -16px rgba(17, 17, 17, 0.14);
+  --radius-card: 20px;
+  --radius-inner: 14px;
+}
+
+/* Vidro fosco: desfoque só onde o conteúdo é visível (cabeçalho e cards da home). */
+.glass {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    0 0 0 1px var(--glass-ring),
+    var(--glass-shadow);
+  border-radius: var(--radius-card);
+}
+.glass-strong {
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    0 0 0 1px var(--glass-ring),
+    var(--glass-shadow);
+  border-radius: var(--radius-card);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background: rgba(255, 255, 255, 0.95);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass,
+  .glass-strong {
+    background: #ffffff;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* Manchas de luz âmbar atrás de todo o conteúdo (camada fixa, sem filtros pesados). */
+.page-glows {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 92% 6%, var(--glow-1) 0%, transparent 38%),
+    radial-gradient(circle at 8% 46%, var(--glow-2) 0%, transparent 34%),
+    radial-gradient(circle at 88% 96%, var(--glow-3) 0%, transparent 36%);
+}
+
+/* ---- Bento da home: grade de 6 colunas no celular e 12 no desktop ---- */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+}
+.bento__item {
+  min-width: 0;
+  display: flex;
+}
+.bento__item > * {
+  flex: 1;
+  min-width: 0;
+}
+.bento-card {
+  height: 100%;
+}
+.bento__item {
+  grid-column: span 6;
+}
+@media (min-width: 768px) {
+  .bento {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .bento__greeting {
+    grid-column: span 8;
+  }
+  .bento__stack {
+    grid-column: span 4;
+  }
+  .bento__status,
+  .bento__shortcuts,
+  .bento__rosi {
+    grid-column: span 4;
+  }
+  .bento__cities,
+  .bento__steps {
+    grid-column: span 6;
+  }
+}

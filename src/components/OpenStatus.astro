@@ -3,13 +3,22 @@ import { company } from '../data/company';
 import { getOpenStatus } from '../lib/openStatus';
 
 // Renderizado no build como fallback. O script atualiza com o horário real do visitante.
+interface Props {
+  tone?: 'dark' | 'light';
+}
+const { tone = 'dark' } = Astro.props;
 const fallback = getOpenStatus();
 const openHour = Number(company.hours.open.split(':')[0]);
 const closeHour = Number(company.hours.close.split(':')[0]);
 ---
 
 <span
-  class="inline-flex items-center gap-2 rounded-[999px] border border-white/10 bg-white/5 px-3 py-1.5 text-sm text-ink-300"
+  class:list={[
+    'inline-flex items-center gap-2 rounded-[999px] px-3 py-1.5 text-sm',
+    tone === 'light'
+      ? 'border border-ink-900/10 bg-white/80 text-ink-700'
+      : 'border border-white/10 bg-white/5 text-ink-300',
+  ]}
   data-open-status
   data-open-hour={openHour}
   data-close-hour={closeHour}

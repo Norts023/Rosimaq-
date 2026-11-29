@@ -122,10 +122,10 @@ export const equipment: readonly Equipment[] = [
     photoFile: '10_Escada_Extensivel_Fibra_Vidro_25_Degraus_4,50_a_7,80m.jpg',
   },
   {
-    id: 'escada-degrau-d-vazada',
-    name: 'Escada extensiva em D vazada',
+    id: 'escada-extensivel-6m',
+    name: 'Escada extensível de 6 metros',
     category: 'altura-acesso',
-    description: 'Escada extensiva com degraus em D vazados, para acesso a pontos elevados.',
+    description: 'Escada extensível com degraus em D vazados, que chega a 6 metros de altura.',
     specs: ['fechada 3,60 m', 'estendida 6,00 m'],
     featured: false,
     photoFile: '11_Escada_Extensiva_Degraus_em_D_Vazada_3,60_a_6,00m.jpg',
@@ -147,6 +147,35 @@ export const equipment: readonly Equipment[] = [
     specs: ['Menegotti', 'mangueira e pistola'],
     featured: false,
     photoFile: '13_Maquina_de_Pintura_Menegotti.jpg',
+  },
+  {
+    id: 'gerador-gasolina-9kva',
+    name: 'Gerador a gasolina 9 kVA',
+    category: 'eletrica',
+    description:
+      'Gerador a gasolina para fornecer energia na obra onde não há rede elétrica disponível.',
+    specs: ['Combustível: gasolina', 'Potência: 9 kVA'],
+    featured: false,
+    photoFile: '14_Gerador_Gasolina_9kVA.jpg',
+  },
+  {
+    id: 'compactador-solo-sapo',
+    name: 'Compactador tipo sapo',
+    category: 'concreto',
+    description: 'Compactador tipo sapo para compactar o solo e a base antes da obra.',
+    specs: ['Marca: Polti'],
+    featured: false,
+    photoFile: '15_Compactador_Tipo_Sapo_Polti.jpg',
+  },
+  {
+    id: 'martelete-demolidor-hanabi',
+    name: 'Martelete demolidor com kit de brocas e talhadeiras',
+    category: 'demolicao-perfuracao',
+    description:
+      'Martelete demolidor que acompanha talhadeiras e brocas SDS, para demolir e furar concreto.',
+    specs: ['Marca: Hanabi', 'Acompanha talhadeiras e brocas SDS'],
+    featured: false,
+    photoFile: '16_Martelete_Demolidor_Hanabi.jpg',
   },
 ] as const;
 

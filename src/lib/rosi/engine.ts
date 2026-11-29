@@ -181,7 +181,7 @@ export function faqAnswer(topic: string, ctx: RosiContext): string {
         item.specs.some((spec) => spec.includes('220 V')),
       );
       const list = electric.map((item) => `${item.name}: 220 V`).join('; ');
-      return `${list}. ${texts.voltageNotFound}`;
+      return `${list}. ${texts.generatorVoltage} ${texts.voltageNotFound}`;
     }
     case 'altura': {
       const nr18 = ctx.equipment.filter(

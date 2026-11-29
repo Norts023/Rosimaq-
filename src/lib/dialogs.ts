@@ -18,6 +18,20 @@ export function openDialog(dialog: HTMLDialogElement, trigger: HTMLElement | nul
 
 let hashListenerAdded = false;
 
+/** Ids antigos que continuam funcionando em links já existentes (âncora → id atual). */
+const LEGACY_IDS: Record<string, string> = {
+  'escada-degrau-d-vazada': 'escada-extensivel-6m',
+};
+
+function resolveHash(hash: string): string {
+  const id = hash.replace(/^#/, '');
+  const current = LEGACY_IDS[id] ?? id;
+  if (current !== id) {
+    history.replaceState(null, '', `${location.pathname}${location.search}#${current}`);
+  }
+  return current;
+}
+
 export function initDialogs(): void {
   const dialogs = Array.from(document.querySelectorAll<HTMLDialogElement>('dialog[data-dialog]'));
   if (dialogs.length === 0) return;
@@ -51,7 +65,7 @@ export function initDialogs(): void {
   });
 
   const openFromHash = () => {
-    const dialog = byId.get(location.hash.slice(1));
+    const dialog = byId.get(resolveHash(location.hash));
     if (dialog && !dialog.open) {
       const trigger = document.querySelector<HTMLElement>(`[data-details="${dialog.id}"]`);
       openDialog(dialog, trigger);

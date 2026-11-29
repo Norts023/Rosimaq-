@@ -1,0 +1,34 @@
+---
+// Placeholder de produto sem foto: ícone de linha desenhado em SVG, sem imagem de banco.
+interface Props {
+  label?: string;
+  class?: string;
+}
+const { label = 'Foto em breve', class: className } = Astro.props;
+---
+
+<div
+  class:list={[
+    'flex h-full w-full flex-col items-center justify-center gap-3 rounded-[14px] bg-white/70 text-ink-500',
+    className,
+  ]}
+>
+  <svg
+    viewBox="0 0 64 64"
+    class="size-14"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <rect x="10" y="22" width="30" height="22" rx="3" />
+    <path d="M40 30h8l6-6v20l-6-6h-8" />
+    <path d="M18 22v-6h14v6" />
+    <path d="M16 44v6M34 44v6" />
+    <circle cx="18" cy="34" r="2" />
+  </svg>
+  <span class="text-sm font-semibold">{label}</span>
+</div>

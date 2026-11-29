@@ -25,12 +25,7 @@ const itemList = {
 };
 ---
 
-<BaseLayout
-  title={title}
-  description={description}
-  path="/equipamentos"
-  mainStyle="background: var(--gradient-page-light)"
->
+<BaseLayout title={title} description={description} path="/equipamentos">
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(itemList)} />
   </Fragment>

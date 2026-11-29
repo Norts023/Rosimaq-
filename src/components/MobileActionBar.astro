@@ -7,7 +7,7 @@ import Icon from './Icon.astro';
 <nav
   transition:name="site-mobile-bar"
   aria-label="Ações rápidas"
-  class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 bg-ink-900/95 px-3 pt-3 shadow-[0_-18px_36px_-20px_rgba(0,0,0,.7)] backdrop-blur-md [padding-bottom:max(0.75rem,env(safe-area-inset-bottom))] md:hidden"
+  class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 glass-strong px-3 pt-3 shadow-[0_-18px_36px_-20px_rgba(0,0,0,.7)] backdrop-blur-md [padding-bottom:max(0.75rem,env(safe-area-inset-bottom))] md:hidden"
 >
   <a
     href={buildWhatsAppLink(GENERAL_MESSAGE)}
@@ -20,7 +20,7 @@ import Icon from './Icon.astro';
   </a>
   <a
     href={company.phoneHref}
-    class="inline-flex min-h-12 items-center justify-center gap-2 rounded-[12px] border border-white/25 px-4 font-bold text-white"
+    class="inline-flex min-h-12 items-center justify-center gap-2 rounded-[12px] border border-ink-900 px-4 font-bold text-ink-900"
   >
     <Icon name="phone" class="size-5" />
     <span>Ligar</span>

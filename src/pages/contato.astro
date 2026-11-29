@@ -20,12 +20,7 @@ const openHour = Number(hours.open.split(':')[0]);
 const closeHour = Number(hours.close.split(':')[0]);
 ---
 
-<BaseLayout
-  title={title}
-  description={description}
-  path="/contato"
-  mainStyle="background: var(--gradient-page-light)"
->
+<BaseLayout title={title} description={description} path="/contato">
   <section class="pb-12 pt-14 text-ink-900 md:pt-20">
     <div class="mx-auto max-w-[1200px] px-4 md:px-6">
       <p class="text-[0.8125rem] font-semibold uppercase tracking-[.08em] text-ink-500">Contato</p>
@@ -46,7 +41,7 @@ const closeHour = Number(hours.close.split(':')[0]);
     class="mx-auto grid max-w-[1200px] gap-6 px-4 py-12 md:grid-cols-2 md:px-6 lg:grid-cols-3"
     aria-label="Canais de atendimento"
   >
-    <article class="flex flex-col gap-4 rounded-[12px] border border-ink-200 bg-white p-6">
+    <article class="flex flex-col gap-4 glass-strong p-6">
       <h2 class="flex items-center gap-3 text-lg font-bold">
         <Icon name="whatsapp" class="size-6" />
         WhatsApp
@@ -59,7 +54,7 @@ const closeHour = Number(hours.close.split(':')[0]);
       </div>
     </article>
 
-    <article class="flex flex-col gap-4 rounded-[12px] border border-ink-200 bg-white p-6">
+    <article class="flex flex-col gap-4 glass-strong p-6">
       <h2 class="flex items-center gap-3 text-lg font-bold">
         <Icon name="phone" class="size-6" />
         Telefone
@@ -72,7 +67,7 @@ const closeHour = Number(hours.close.split(':')[0]);
       </a>
     </article>
 
-    <article class="flex flex-col gap-4 rounded-[12px] border border-ink-200 bg-white p-6">
+    <article class="flex flex-col gap-4 glass-strong p-6">
       <h2 class="flex items-center gap-3 text-lg font-bold">
         <Icon name="mail" class="size-6" />
         E-mail
@@ -85,7 +80,7 @@ const closeHour = Number(hours.close.split(':')[0]);
       </a>
     </article>
 
-    <article class="flex flex-col gap-4 rounded-[12px] border border-ink-200 bg-white p-6">
+    <article class="flex flex-col gap-4 glass-strong p-6">
       <h2 class="flex items-center gap-3 text-lg font-bold">
         <Icon name="instagram" class="size-6" />
         Instagram
@@ -100,7 +95,7 @@ const closeHour = Number(hours.close.split(':')[0]);
       </a>
     </article>
 
-    <article class="flex flex-col gap-4 rounded-[12px] border border-ink-200 bg-white p-6">
+    <article class="flex flex-col gap-4 glass-strong p-6">
       <h2 class="flex items-center gap-3 text-lg font-bold">
         <Icon name="map" class="size-6" />
         Endereço
@@ -114,7 +109,7 @@ const closeHour = Number(hours.close.split(':')[0]);
       </address>
     </article>
 
-    <article class="flex flex-col gap-4 rounded-[12px] border border-ink-200 bg-white p-6">
+    <article class="flex flex-col gap-4 glass-strong p-6">
       <h2 class="flex items-center gap-3 text-lg font-bold">
         <Icon name="clock" class="size-6" />
         Horário
@@ -144,7 +139,7 @@ const closeHour = Number(hours.close.split(':')[0]);
           Abrir no mapa<span class="sr-only"> (abre o Google Maps)</span>
         </a>
       </div>
-      <div class="overflow-hidden rounded-[12px] border border-ink-200 bg-white">
+      <div class="glass-strong overflow-hidden">
         {mapImage ? (
           <Picture
             src={mapImage}
@@ -171,9 +166,7 @@ const closeHour = Number(hours.close.split(':')[0]);
       </h2>
       <ul class="mt-8 flex flex-wrap gap-3">
         {company.serviceArea.map((city) => (
-          <li class="rounded-[999px] border border-ink-300 bg-white px-5 py-3 font-bold text-ink-900">
-            {city}
-          </li>
+          <li class="glass-strong rounded-[999px] px-5 py-3 font-bold text-ink-900">{city}</li>
         ))}
       </ul>
       <p class="mt-6 max-w-[65ch] text-ink-500">Está em outra cidade? Consulte pelo WhatsApp.</p>

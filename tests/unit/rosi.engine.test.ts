@@ -220,5 +220,7 @@ describe('perguntas frequentes', () => {
     s = pick(s, 'faq:voltagem');
     expect(saidContaining(s, 'Betoneira 400 L: 220 V')).toBe(true);
     expect(saidContaining(s, 'Extensão elétrica 50 m: 220 V')).toBe(false);
+    expect(saidContaining(s, 'Gerador a gasolina 9 kVA: 220 V')).toBe(false);
+    expect(saidContaining(s, 'confirma a voltagem e a potência')).toBe(true);
   });
 });

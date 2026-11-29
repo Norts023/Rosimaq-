@@ -59,6 +59,8 @@ export const texts = {
   heightNote:
     'A escada de fibra de vidro não conduz eletricidade, conforme a descrição do catálogo.',
   invalidOption: 'Não entendi essa opção. Pode tentar de novo?',
+  generatorVoltage:
+    'Para o gerador, a nossa equipe confirma a voltagem e a potência ideal para a sua obra.',
 };
 
 /** Opções de tarefa: o que a pessoa vai fazer na obra e os equipamentos sugeridos. */
@@ -68,7 +70,7 @@ export const tasks: { id: string; label: string; categories?: string[]; ids?: st
   { id: 'furar', label: 'Furar concreto ou parede', ids: ['martelete-perfurador-5kg'] },
   { id: 'altura', label: 'Trabalhar em altura', categories: ['altura-acesso'] },
   { id: 'pintar', label: 'Pintar paredes', ids: ['maquina-pintura'] },
-  { id: 'energia', label: 'Levar energia na obra', ids: ['extensao-50m'] },
+  { id: 'energia', label: 'Levar energia na obra', ids: ['extensao-50m', 'gerador-gasolina-9kva'] },
 ];
 
 /** Mapeia cada pergunta frequente a um id usado no menu e nas buscas. */
@@ -139,9 +141,23 @@ export const equipmentSynonyms: Record<string, string[]> = {
   'andaime-1x1-5': ['andaime'],
   'corda-bombeiro-12mm': ['corda', 'estaiamento'],
   'escada-fibra-25-degraus': ['escada'],
-  'escada-degrau-d-vazada': ['escada'],
+  'escada-extensivel-6m': [
+    'escada',
+    'escada 6 metros',
+    'escada extensivel',
+    'escada de 6m',
+    'vazada',
+  ],
   'escada-aluminio-fibra-27-degraus': ['escada'],
   'extensao-50m': ['extensao', 'cabo', 'energia'],
+  'gerador-gasolina-9kva': [
+    'gerador',
+    'gasolina',
+    'kva',
+    'sem energia',
+    'sem luz',
+    'energia propria',
+  ],
   'maquina-pintura': ['pintura', 'pintar', 'maquina de pintura', 'airless'],
 };
 

@@ -176,6 +176,15 @@ pnpm test:e2e    # testes de navegador: pedido completo, perguntas, teclado e ac
 
 **Regras que não devem ser quebradas:** nunca colocar preço, prazo ou disponibilidade nos textos; a Rosi só responde o que está nos dados do site e encaminha o resto para a equipe.
 
+## Tema claro "Painel da obra"
+
+O site usa fundo claro com brilhos âmbar desfocados (`.page-glows`, atrás de todo o conteúdo) e cards de vidro fosco (`.glass` e `.glass-strong`). Os tokens ficam em `src/styles/global.css`, na seção "Painel da obra".
+
+- `.glass` usa desfoque e é reservado ao cabeçalho e aos cards visíveis da home. `.glass-strong` é vidro sólido, sem desfoque, para as grades longas (catálogo e categorias).
+- Sem suporte a `backdrop-filter`, o vidro vira branco sólido. Com `prefers-reduced-transparency`, também.
+- A home é um bento grid (`.bento` em `src/pages/index.astro`): 6 colunas no celular e 12 no desktop.
+- O giro dos produtos (`ProductStack`) passa pelos 14 equipamentos a cada 3,5 segundos, com pausa, anterior e próximo. Sem movimento reduzido ele não gira sozinho.
+
 ## Integração contínua
 
 O workflow `.github/workflows/ci.yml` roda em cada pull request e em pushes para `main`:

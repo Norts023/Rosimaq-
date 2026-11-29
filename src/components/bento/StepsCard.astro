@@ -1,0 +1,70 @@
+---
+const steps = [
+  { title: 'Escolha o equipamento', text: 'Veja o catálogo e selecione o que a sua obra precisa.' },
+  {
+    title: 'Chame no WhatsApp',
+    text: 'Diga o equipamento e o endereço. Respondemos com valores e disponibilidade.',
+  },
+  { title: 'Entregamos na sua obra', text: 'A equipe leva e deixa o equipamento pronto para uso.' },
+  {
+    title: 'Retiramos ao final',
+    text: 'Ao terminar, a gente busca. Sem preocupação com devolução.',
+  },
+];
+---
+
+<section
+  class="glass bento-card p-6 md:p-8 flex flex-col gap-5"
+  aria-labelledby="como-funciona-title"
+>
+  <h2 id="como-funciona-title" class="condensed text-[clamp(1.5rem,2.6vw,2rem)] font-extrabold">
+    Como funciona a locação
+  </h2>
+  <ol class="steps relative flex flex-col gap-5 pl-10">
+    <span
+      class="steps-track absolute left-[17px] top-4 bottom-4 w-[3px] rounded-full bg-ink-200"
+      aria-hidden="true"
+    >
+      <span class="steps-fill block h-full origin-top rounded-full bg-brand-500"></span>
+    </span>
+    {steps.map((step, i) => (
+      <li class="relative">
+        <span
+          class="absolute -left-10 top-0 grid size-9 place-items-center rounded-full bg-ink-900 text-sm font-extrabold text-brand-300"
+          aria-hidden="true"
+        >
+          {i + 1}
+        </span>
+        <h3 class="text-base font-bold text-ink-900">
+          <span class="sr-only">Passo {i + 1}: </span>
+          {step.title}
+        </h3>
+        <p class="text-sm text-ink-500">{step.text}</p>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .steps-fill {
+    transform: scaleY(1);
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .steps-fill {
+        transform: scaleY(0);
+        animation: steps-grow linear both;
+        animation-timeline: view();
+        animation-range: entry 20% cover 60%;
+      }
+    }
+  }
+  @keyframes steps-grow {
+    from {
+      transform: scaleY(0);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+</style>

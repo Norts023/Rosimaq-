@@ -6,8 +6,12 @@ import CategoryBento from '../components/CategoryBento.astro';
 import CtaBanner from '../components/CtaBanner.astro';
 import FeaturedGrid from '../components/FeaturedGrid.astro';
 import Hero from '../components/Hero.astro';
-import HowItWorks from '../components/HowItWorks.astro';
-import Regions from '../components/Regions.astro';
+import ProductStack from '../components/ProductStack.astro';
+import StatusCard from '../components/bento/StatusCard.astro';
+import ShortcutsCard from '../components/bento/ShortcutsCard.astro';
+import RosiCard from '../components/bento/RosiCard.astro';
+import CitiesCard from '../components/bento/CitiesCard.astro';
+import StepsCard from '../components/bento/StepsCard.astro';
 import { company } from '../data/company';
 
 const title = 'Rosimaq | Locação de equipamentos para construção civil';
@@ -43,20 +47,35 @@ const structuredData = {
 };
 ---
 
-<BaseLayout
-  title={title}
-  description={description}
-  path="/"
-  mainStyle="background: var(--gradient-page-light)"
->
+<BaseLayout title={title} description={description} path="/">
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </Fragment>
-  <Hero />
+  <div class="bento mx-auto max-w-[1200px] px-4 pt-6 md:px-6 md:pt-10">
+    <div class="bento__item bento__greeting">
+      <Hero />
+    </div>
+    <div class="bento__item bento__stack glass bento-card p-4 md:p-5">
+      <ProductStack />
+    </div>
+    <div class="bento__item bento__status">
+      <StatusCard />
+    </div>
+    <div class="bento__item bento__shortcuts">
+      <ShortcutsCard />
+    </div>
+    <div class="bento__item bento__rosi">
+      <RosiCard />
+    </div>
+    <div class="bento__item bento__cities">
+      <CitiesCard />
+    </div>
+    <div class="bento__item bento__steps">
+      <StepsCard />
+    </div>
+  </div>
   <Benefits />
   <CategoryBento />
   <FeaturedGrid />
-  <HowItWorks />
-  <Regions />
   <CtaBanner />
 </BaseLayout>
