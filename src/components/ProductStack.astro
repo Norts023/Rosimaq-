@@ -49,7 +49,9 @@ const items = equipment.map((item, index) => ({
             <ProductPlaceholder label={item.name} class="text-xs" />
           )}
         </a>
-        <p class="product-stack__name" aria-hidden="true">{item.name}</p>
+        <p class="product-stack__name" aria-hidden="true">
+          {item.name}
+        </p>
       </article>
     ))}
   </div>

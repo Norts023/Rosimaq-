@@ -21,9 +21,7 @@ const verification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
 <meta name="description" content={description} />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <link rel="canonical" href={canonical} />
-{
-  verification && <meta name="google-site-verification" content={verification} />
-}
+{verification && <meta name="google-site-verification" content={verification} />}
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="pt_BR" />
 <meta property="og:site_name" content={company.name} />
