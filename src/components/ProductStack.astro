@@ -1,0 +1,263 @@
+---
+import { Picture } from 'astro:assets';
+import { equipment, getCategoryLabel } from '../data/equipment';
+import { findPhoto } from '../lib/photos';
+import { withBase } from '../lib/url';
+import ProductPlaceholder from './ProductPlaceholder.astro';
+
+// Todos os equipamentos, em ordem. Os três primeiros começam visíveis na pilha.
+const items = equipment.map((item, index) => ({
+  ...item,
+  index,
+  photo: findPhoto(item.photoFile),
+  category: getCategoryLabel(item.category),
+  slot: index < 3 ? (['front', 'right', 'left'] as const)[index] : 'hidden',
+}));
+---
+
+<section
+  class="product-stack"
+  aria-roledescription="carrossel"
+  aria-label="Nossos equipamentos"
+  data-stack
+>
+  <div class="product-stack__track relative h-[330px] md:h-[400px]" data-stack-track>
+    {items.map((item) => (
+      <article
+        class="product-stack__card"
+        data-slot={item.slot}
+        data-stack-card
+        aria-roledescription="item"
+        aria-label={`${item.index + 1} de ${items.length}: ${item.name}`}
+      >
+        <a
+          href={withBase(`/equipamentos#${item.id}`)}
+          class="product-stack__link"
+          tabindex={item.slot === 'front' ? 0 : -1}
+        >
+          <div class="product-stack__media">
+            {item.photo ? (
+              <Picture
+                src={item.photo}
+                formats={['avif', 'webp']}
+                alt={item.name}
+                widths={[320, 480]}
+                sizes="(min-width: 768px) 30vw, 60vw"
+                loading={item.index < 3 ? 'eager' : 'lazy'}
+                fetchpriority={item.index === 0 ? 'high' : 'auto'}
+                class="h-full w-full object-contain"
+              />
+            ) : (
+              <ProductPlaceholder label={item.name} class="text-xs" />
+            )}
+          </div>
+          <span class="product-stack__caption">
+            <span class="block text-[0.7rem] font-semibold uppercase tracking-[.08em] text-ink-500">
+              {item.category}
+            </span>
+            <span class="block text-sm font-bold leading-snug text-ink-900">{item.name}</span>
+          </span>
+        </a>
+      </article>
+    ))}
+  </div>
+
+  <div class="mt-4 flex items-center justify-between gap-3">
+    <div class="flex gap-2">
+      <button
+        type="button"
+        class="product-stack__btn"
+        data-stack-prev
+        aria-label="Equipamento anterior"
+      >
+        ←
+      </button>
+      <button
+        type="button"
+        class="product-stack__btn"
+        data-stack-next
+        aria-label="Próximo equipamento"
+      >
+        →
+      </button>
+    </div>
+    <button
+      type="button"
+      class="product-stack__btn product-stack__btn--wide"
+      data-stack-pause
+      aria-pressed="false"
+    >
+      <span aria-hidden="true" data-stack-pause-icon>
+        ❚❚
+      </span>
+      <span data-stack-pause-label>Pausar</span>
+    </button>
+  </div>
+  <p class="sr-only" aria-live="off" data-stack-live></p>
+</section>
+
+<style>
+  .product-stack__card {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 60%;
+    transform: translate(-50%, -50%) rotate(-2deg);
+    transition:
+      transform 600ms ease-out,
+      opacity 600ms ease-out;
+    z-index: 3;
+  }
+  .product-stack__card[data-slot='right'] {
+    transform: translate(calc(-50% + 16%), calc(-50% - 6%)) rotate(4deg) scale(0.94);
+    z-index: 2;
+    opacity: 0.92;
+  }
+  .product-stack__card[data-slot='left'] {
+    transform: translate(calc(-50% - 16%), calc(-50% + 4%)) rotate(-6deg) scale(0.9);
+    z-index: 1;
+    opacity: 0.75;
+  }
+  .product-stack__card[data-slot='hidden'] {
+    transform: translate(-50%, -60%) scale(0.8);
+    opacity: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .product-stack__link {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #ffffff;
+    border: 1px solid rgba(17, 17, 17, 0.06);
+    box-shadow: 0 30px 60px -30px rgba(17, 17, 17, 0.45);
+  }
+  .product-stack__link:focus-visible {
+    outline: 3px solid var(--color-brand-500);
+    outline-offset: 3px;
+  }
+  .product-stack__media {
+    aspect-ratio: 4 / 3;
+    padding: 12px;
+  }
+  .product-stack__caption {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px 12px 12px;
+    border-top: 1px solid var(--color-ink-200);
+    background: linear-gradient(90deg, #fff8db, #ffffff);
+  }
+  .product-stack__btn {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid var(--color-ink-900);
+    background: rgba(255, 255, 255, 0.85);
+    color: var(--color-ink-900);
+    font-weight: 700;
+  }
+  .product-stack__btn:hover {
+    background: var(--color-ink-900);
+    color: #ffffff;
+  }
+  .product-stack__btn--wide {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .product-stack__card {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  // Giro dos produtos: 3,5 s por item, pausa em hover, foco, aba oculta e pelo botão.
+  // Com movimento reduzido não gira sozinho: só pelos botões.
+  const INTERVAL_MS = 3500;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function initStack(stack: HTMLElement): void {
+    const cards = Array.from(stack.querySelectorAll<HTMLElement>('[data-stack-card]'));
+    const pause = stack.querySelector<HTMLButtonElement>('[data-stack-pause]');
+    const pauseIcon = stack.querySelector<HTMLElement>('[data-stack-pause-icon]');
+    const pauseLabel = stack.querySelector<HTMLElement>('[data-stack-pause-label]');
+    const live = stack.querySelector<HTMLElement>('[data-stack-live]');
+    const prev = stack.querySelector<HTMLButtonElement>('[data-stack-prev]');
+    const next = stack.querySelector<HTMLButtonElement>('[data-stack-next]');
+    const n = cards.length;
+    if (n === 0) return;
+
+    let current = 0;
+    let paused = reduce;
+    let hovering = false;
+    let focused = false;
+
+    const apply = () => {
+      cards.forEach((card, i) => {
+        const pos = (i - current + n) % n;
+        const slot = pos === 0 ? 'front' : pos === 1 ? 'right' : pos === 2 ? 'left' : 'hidden';
+        card.dataset.slot = slot;
+        card.setAttribute('aria-hidden', String(slot !== 'front'));
+        // Só o item da frente pode ser focado.
+        card.inert = slot !== 'front';
+        card.querySelector('a')?.setAttribute('tabindex', slot === 'front' ? '0' : '-1');
+      });
+    };
+
+    const move = (delta: number, announce: boolean) => {
+      current = (current + delta + n) % n;
+      apply();
+      if (live) {
+        live.setAttribute('aria-live', announce ? 'polite' : 'off');
+        if (announce) {
+          const name = cards[current]?.getAttribute('aria-label') ?? '';
+          live.textContent = `Equipamento ${current + 1} de ${n}: ${name}`;
+        }
+      }
+    };
+
+    const setPaused = (value: boolean) => {
+      paused = value;
+      pause?.setAttribute('aria-pressed', String(value));
+      if (pauseIcon) pauseIcon.textContent = value ? '▶' : '❚❚';
+      if (pauseLabel) pauseLabel.textContent = value ? 'Continuar' : 'Pausar';
+      pause?.setAttribute(
+        'aria-label',
+        value ? 'Continuar o giro dos equipamentos' : 'Pausar o giro dos equipamentos',
+      );
+    };
+
+    prev?.addEventListener('click', () => move(-1, true));
+    next?.addEventListener('click', () => move(1, true));
+    pause?.addEventListener('click', () => setPaused(!paused));
+
+    stack.addEventListener('pointerenter', () => (hovering = true));
+    stack.addEventListener('pointerleave', () => (hovering = false));
+    stack.addEventListener('focusin', () => (focused = true));
+    stack.addEventListener('focusout', () => (focused = false));
+
+    const tick = () => {
+      if (paused || hovering || focused || document.hidden) return;
+      move(1, false);
+    };
+
+    setPaused(paused);
+    apply();
+    window.setInterval(tick, INTERVAL_MS);
+  }
+
+  const mount = () => {
+    document.querySelectorAll<HTMLElement>('[data-stack]').forEach((stack) => {
+      if (stack.dataset.ready === 'on') return;
+      stack.dataset.ready = 'on';
+      initStack(stack);
+    });
+  };
+  document.addEventListener('astro:page-load', mount);
+  mount();
+</script>
