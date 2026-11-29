@@ -84,11 +84,16 @@ const cards = [
         Locação de betoneira, martelete, andaime e mais equipamentos para a sua obra. Peça o
         orçamento em minutos pelo WhatsApp.
       </p>
-      <div class="flex flex-col gap-3 sm:flex-row">
-        <Button href={whatsapp} icon="whatsapp" external>
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:max-w-[560px]">
+        <Button href={whatsapp} icon="whatsapp" external class="w-full justify-center">
           Pedir orçamento no WhatsApp
         </Button>
-        <Button href={withBase('/equipamentos')} variant="outline" icon="arrow">
+        <Button
+          href={withBase('/equipamentos')}
+          variant="outline"
+          icon="arrow"
+          class="w-full justify-center"
+        >
           Ver equipamentos
         </Button>
       </div>
