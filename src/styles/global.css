@@ -343,16 +343,9 @@ body::before {
   .bento {
     grid-template-columns: repeat(12, minmax(0, 1fr));
   }
-  .bento__greeting {
-    grid-column: span 8;
-  }
-  .bento__stack {
-    grid-column: span 4;
-  }
-  .bento__status,
-  .bento__shortcuts,
+  .bento__stack,
   .bento__rosi {
-    grid-column: span 4;
+    grid-column: span 6;
   }
   .bento__cities,
   .bento__steps {
