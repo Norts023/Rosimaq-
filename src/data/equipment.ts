@@ -91,7 +91,7 @@ export const equipment: readonly Equipment[] = [
     description: 'Módulo de andaime de aço para trabalhos em altura.',
     specs: ['1,00 x 1,50 m', 'aço', 'NR18'],
     featured: false,
-    photoFile: '07_Andaime_Profissional_Aco_1,00x1,50_NR18.jpg',
+    photoFile: '06_Andaime_Profissional_Aco_1,00x1,00_NR18.jpg',
   },
   {
     id: 'extensao-50m',
@@ -122,10 +122,10 @@ export const equipment: readonly Equipment[] = [
     photoFile: '10_Escada_Extensivel_Fibra_Vidro_25_Degraus_4,50_a_7,80m.jpg',
   },
   {
-    id: 'escada-degrau-d-vazada',
-    name: 'Escada extensiva em D vazada',
+    id: 'escada-extensivel-6m',
+    name: 'Escada extensível de 6 metros',
     category: 'altura-acesso',
-    description: 'Escada extensiva com degraus em D vazados, para acesso a pontos elevados.',
+    description: 'Escada extensível com degraus em D vazados, que chega a 6 metros de altura.',
     specs: ['fechada 3,60 m', 'estendida 6,00 m'],
     featured: false,
     photoFile: '11_Escada_Extensiva_Degraus_em_D_Vazada_3,60_a_6,00m.jpg',
