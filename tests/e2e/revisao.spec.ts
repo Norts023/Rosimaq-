@@ -22,7 +22,7 @@ for (const width of widths) {
 test.describe('metadados', () => {
   test('página inicial tem título, canonical e Open Graph com URL absoluta', async ({ page }) => {
     await page.goto('/');
-    await expect(page).toHaveTitle('Rosimaq | Locação de equipamentos para construção civil');
+    await expect(page).toHaveTitle('Locação de equipamentos para construção civil | Rosimaq');
     await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /^https:\/\//);
     await expect(page.locator('meta[property="og:type"]')).toHaveAttribute('content', 'website');

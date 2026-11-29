@@ -49,6 +49,9 @@ const items = equipment.map((item, index) => ({
             <ProductPlaceholder label={item.name} class="text-xs" />
           )}
         </a>
+        <p class="product-stack__name" aria-hidden="true">
+          {item.name}
+        </p>
       </article>
     ))}
   </div>
@@ -95,8 +98,23 @@ const items = equipment.map((item, index) => ({
     outline: 3px solid var(--color-brand-500);
     outline-offset: 3px;
   }
+  /* Nome do equipamento: aparece só no item da frente, sob a foto. */
+  .product-stack__name {
+    margin-top: 10px;
+    text-align: center;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #111111;
+    opacity: 0;
+    transition: opacity 400ms ease-out;
+  }
+  .product-stack__card[data-slot='front'] .product-stack__name {
+    opacity: 1;
+  }
   @media (prefers-reduced-motion: reduce) {
-    .product-stack__card {
+    .product-stack__card,
+    .product-stack__name {
       transition: none;
     }
   }
